@@ -1,0 +1,128 @@
+# Arquitetura
+
+## Visão Geral
+
+GameCoinTracker é planejado como um projeto ETL baseado em Medallion
+Architecture. O pipeline separará dados brutos, dados tratados e datasets
+analíticos em camadas distintas.
+
+Este documento descreve a arquitetura pretendida para o estado atual do projeto.
+Ainda não há código de pipeline, schema de banco de dados ou infraestrutura
+implementados.
+
+## Fluxo ETL
+
+```mermaid
+flowchart TD
+    A[Fonte externa de dados] --> B[Extração]
+    B --> C[Camada Bronze]
+    C --> D[Transformação e validação]
+    D --> E[Camada Silver]
+    E --> F[Agregação e modelagem]
+    F --> G[Camada Gold]
+    G --> H[Análises ou Dashboard]
+```
+
+O fluxo ETL planejado é:
+
+1. Extrair dados de preços a partir das fontes selecionadas.
+2. Armazenar os dados brutos na camada Bronze.
+3. Limpar, validar, tipar e normalizar registros na camada Silver.
+4. Construir datasets analíticos e KPIs na camada Gold.
+5. Expor dados da camada Gold para relatórios ou dashboards.
+
+## Medallion Architecture
+
+Medallion Architecture organiza os dados por nível de refinamento. Cada camada
+possui uma responsabilidade clara e evita misturar preocupações de ingestão bruta
+com regras analíticas.
+
+```mermaid
+flowchart LR
+    Bronze[Bronze<br/>Bruta e auditável]
+    Silver[Silver<br/>Limpa e validada]
+    Gold[Gold<br/>Analítica e pronta para uso]
+
+    Bronze --> Silver --> Gold
+```
+
+## Bronze Layer
+
+A camada Bronze conterá os dados brutos extraídos.
+
+Responsabilidades planejadas:
+
+- preservar informações da fonte o mais próximo possível do formato original;
+- apoiar auditoria e reprocessamento;
+- armazenar metadados de extração, como nome da fonte e timestamp;
+- evitar aplicação de regras de negócio.
+
+Exemplos de possíveis dados Bronze:
+
+- respostas brutas de APIs;
+- resultados brutos de extração HTML;
+- registros de preços antes da normalização.
+
+## Silver Layer
+
+A camada Silver conterá dados limpos e validados.
+
+Responsabilidades planejadas:
+
+- aplicar validação de schema;
+- converter campos para tipos adequados;
+- normalizar nomes, timestamps, moedas e valores numéricos;
+- remover ou sinalizar registros inválidos;
+- preparar dados para regras de negócio.
+
+Exemplos de possíveis dados Silver:
+
+- identificadores padronizados de jogos;
+- nomes normalizados de moedas virtuais;
+- valores de preço tipados;
+- timestamps de coleta válidos.
+
+## Gold Layer
+
+A camada Gold conterá datasets analíticos.
+
+Responsabilidades planejadas:
+
+- criar tabelas prontas para dashboard;
+- produzir agregações e KPIs;
+- apoiar análise de tendências;
+- esconder complexidades específicas das fontes dos consumidores analíticos.
+
+Exemplos de possíveis dados Gold:
+
+- preço médio por jogo e dia;
+- variação de preço ao longo do tempo;
+- preço mais recente disponível por moeda;
+- métricas de comparação entre mercados.
+
+## Responsabilidades por Camada
+
+| Responsabilidade | Bronze | Silver | Gold |
+| --- | --- | --- | --- |
+| Preservação de dados brutos | Sim | Não | Não |
+| Validação de schema | Mínima | Sim | Sim |
+| Regras de negócio | Não | Limitada | Sim |
+| Agregação analítica | Não | Não | Sim |
+| Consumo por dashboard | Não | Possível | Principal |
+| Suporte a reprocessamento | Principal | Secundário | Secundário |
+
+## Possíveis Evoluções Futuras
+
+Evoluções arquiteturais futuras podem incluir:
+
+- schemas PostgreSQL para cada camada Medallion;
+- modelos SQLAlchemy e migrações com Alembic;
+- extração incremental;
+- verificações de qualidade de dados;
+- execução agendada do pipeline;
+- serviços locais com Docker;
+- GitHub Actions para validação automatizada;
+- dashboard Streamlit baseado em datasets Gold.
+
+Essas são possibilidades arquiteturais, não funcionalidades implementadas no
+estado atual.

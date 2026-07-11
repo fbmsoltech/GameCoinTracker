@@ -46,6 +46,23 @@ flowchart LR
     Bronze --> Silver --> Gold
 ```
 
+## Dependency boundaries
+
+As dependências conceituais devem seguir o fluxo Bronze → Silver → Gold.
+
+- Bronze é responsável por extrair e preservar dados próximos ao formato original
+  da fonte, incluindo informações úteis para auditoria.
+- Silver é responsável por validar, limpar, tipar, deduplicar e padronizar dados
+  recebidos da Bronze.
+- Gold é responsável por produzir datasets analíticos e indicadores a partir de
+  dados tratados da Silver.
+- Gold não deve depender de detalhes específicos da extração, como scraping,
+  seletores HTML, formato bruto de resposta ou implementação das fontes externas.
+- Componentes compartilhados só devem ser movidos para `common` quando forem
+  realmente utilizados por mais de uma parte da aplicação.
+- Configurações devem ficar em `config`, sem credenciais ou segredos definidos
+  diretamente no código.
+
 ## Bronze Layer
 
 A camada Bronze conterá os dados brutos extraídos.

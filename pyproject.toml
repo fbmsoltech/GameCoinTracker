@@ -1,0 +1,45 @@
+[project]
+name = "gamecointracker"
+version = "0.1.0"
+description = "ETL pipeline for tracking virtual game currency prices using Medallion Architecture."
+readme = "README.md"
+authors = [
+    { name = "Fabricio Mendes", email = "fbmsoltech@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.scripts]
+gamecointracker = "gamecointracker.main:main"
+
+[build-system]
+requires = ["uv_build>=0.11.28,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "black>=26.5.1",
+    "mypy>=2.2.0",
+    "ruff>=0.15.21",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","UP","B",]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["src","tests"]
+strict = true
+warn_unused_configs = true
+show_error_codes = true
+pretty = true

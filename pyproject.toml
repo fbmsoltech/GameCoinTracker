@@ -7,7 +7,9 @@ authors = [
     { name = "Fabricio Mendes", email = "fbmsoltech@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "pydantic-settings>=2.14.2",
+]
 
 [project.scripts]
 gamecointracker = "gamecointracker.main:main"

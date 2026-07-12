@@ -7,8 +7,40 @@ Architecture. O pipeline separará dados brutos, dados tratados e datasets
 analíticos em camadas distintas.
 
 Este documento descreve a arquitetura pretendida para o estado atual do projeto.
-Ainda não há código de pipeline, schema de banco de dados ou infraestrutura
-implementados.
+Ainda não há código de pipeline, schema de banco de dados ou infraestrutura de
+execução implementados.
+
+## Current Architecture Status
+
+As camadas Bronze, Silver e Gold já foram definidas na estrutura inicial do
+projeto. Ainda não existe implementação do pipeline ETL.
+
+A infraestrutura de configuração da aplicação foi implementada. A próxima etapa
+será logging e observabilidade inicial.
+
+## Configuration Strategy
+
+O projeto utiliza `pydantic-settings` para organizar configurações da aplicação
+de forma tipada e preparada para múltiplos ambientes.
+
+A classe `ApplicationSettings` foi implementada como ponto central para carregar
+e validar configurações da aplicação. Os ambientes permitidos são:
+
+- `development`;
+- `test`;
+- `production`.
+
+As variáveis de ambiente utilizam o prefixo `GAMECOINTRACKER_`. Configurações
+locais podem ser carregadas por meio de um arquivo `.env`, que não deve ser
+versionado. O arquivo `.env.example` documenta as variáveis disponíveis sem
+expor valores sensíveis.
+
+A validação segue o princípio de fail fast: configurações inválidas devem ser
+identificadas durante a inicialização da aplicação, antes que processos de ETL,
+integrações externas ou operações de dados sejam executados.
+
+Configurações específicas de banco de dados, HTTP, pipeline e logging serão
+adicionadas somente quando houver requisitos concretos para cada domínio.
 
 ## Fluxo ETL
 

@@ -5,8 +5,8 @@
 GameCoinTracker é um projeto de portfólio em Engenharia de Dados que irá modelar
 um pipeline ETL para acompanhar preços de moedas virtuais de jogos online.
 
-O objetivo desta etapa inicial é definir o escopo do projeto e documentar a
-arquitetura pretendida antes do início da implementação.
+O objetivo desta etapa inicial foi definir o escopo do projeto, documentar a
+arquitetura pretendida e preparar a estrutura inicial da aplicação.
 
 ## Domínio do Problema
 
@@ -59,7 +59,22 @@ No estado atual:
 - não existem tabelas Bronze, Silver ou Gold;
 - não existe dashboard;
 - não existem testes ou pipeline de CI;
-- nenhuma dependência ou ambiente de desenvolvimento foi configurado.
+- a estrutura `src`, o gerenciamento com `uv`, as ferramentas Black, Ruff e MyPy
+  e a configuração básica da aplicação já foram configurados.
+
+## Roadmap
+
+| Fase | Foco | Status |
+| --- | --- | --- |
+| 0 | Documentação e planejamento do projeto | ✅ Concluída |
+| 1 | Estrutura inicial do projeto Python e ferramentas | ✅ Concluída |
+| 2 | Configuração da aplicação | ✅ Concluída |
+| Próxima | Logging e observabilidade inicial | 🔄 Próxima fase |
+| 4 | Implementação da camada Bronze | Planejada |
+| 5 | Validação e normalização na camada Silver | Planejada |
+| 6 | Datasets analíticos na camada Gold | Planejada |
+| 7 | Dashboard e relatórios | Planejada |
+| 8 | Automação, CI e suporte a deployment | Planejada |
 
 ## Critérios de Sucesso
 

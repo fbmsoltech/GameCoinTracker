@@ -4,8 +4,9 @@ GameCoinTracker é um projeto de portfólio focado em Engenharia de Dados e ETL.
 O objetivo é acompanhar preços de moedas virtuais de jogos online por meio de um
 pipeline de dados inspirado em ambientes de produção.
 
-No estado atual, o projeto está em documentação e planejamento. Ainda não há
-código de ETL, schema de banco de dados, infraestrutura, testes ou automação
+No estado atual, a infraestrutura inicial do projeto e a configuração básica da
+aplicação foram concluídas. Ainda não há código de ETL, schema de banco de
+dados, pipeline de dados, testes de domínio ou automação de execução
 implementados.
 
 ## Problema
@@ -78,6 +79,24 @@ A stack alvo do projeto é:
 Essas tecnologias fazem parte do planejamento, mas ainda não estão todas
 implementadas no estado atual do projeto.
 
+## Current Progress
+
+A Fase 2 foi concluída. O projeto já possui:
+
+- estrutura baseada em `src`;
+- gerenciamento de dependências com `uv`;
+- Black;
+- Ruff;
+- MyPy;
+- arquitetura Medallion organizada em Bronze, Silver e Gold;
+- infraestrutura de configuração com `pydantic-settings`;
+- carregamento de variáveis de ambiente;
+- suporte a arquivo `.env.example`;
+- ambientes tipados para `development`, `test` e `production`;
+- validação das configurações durante a inicialização.
+
+A próxima etapa será logging e observabilidade inicial.
+
 ## Estrutura Inicial do Projeto
 
 ```text
@@ -86,8 +105,15 @@ GameCoinTracker/
 │   ├── architecture.md
 │   ├── data-sources.md
 │   └── project-scope.md
+├── src/
+│   └── gamecointracker/
+│       ├── bronze/
+│       ├── silver/
+│       └── gold/
 ├── .gitignore
 ├── LICENSE
+├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
@@ -95,14 +121,15 @@ GameCoinTracker/
 
 | Etapa | Foco | Status |
 | --- | --- | --- |
-| 0 | Documentação e planejamento do projeto | Em andamento |
-| 1 | Estrutura inicial do projeto Python e ferramentas | Planejada |
-| 2 | Avaliação de fontes e protótipo de extração | Planejada |
-| 3 | Implementação da camada Bronze | Planejada |
-| 4 | Validação e normalização na camada Silver | Planejada |
-| 5 | Datasets analíticos na camada Gold | Planejada |
-| 6 | Dashboard e relatórios | Planejada |
-| 7 | Automação, CI e suporte a deployment | Planejada |
+| 0 | Documentação e planejamento do projeto | Concluída |
+| 1 | Estrutura inicial do projeto Python e ferramentas | Concluída |
+| 2 | Configuração da aplicação | Concluída |
+| 3 | Logging e observabilidade inicial | Próxima |
+| 4 | Implementação da camada Bronze | Planejada |
+| 5 | Validação e normalização na camada Silver | Planejada |
+| 6 | Datasets analíticos na camada Gold | Planejada |
+| 7 | Dashboard e relatórios | Planejada |
+| 8 | Automação, CI e suporte a deployment | Planejada |
 
 ## Objetivos de Aprendizado
 
